@@ -14,9 +14,16 @@ BUILD_TIMEOUT_SECONDS = 1800
 POLL_SECONDS = 10
 
 
+sts = boto3.client("sts", region_name=region)
+expected_arn = (
+    f"arn:{sts.meta.partition}:lambda:{region}:"
+    f"{sts.get_caller_identity()['Account']}:microvm-image:{name}"
+)
+
+
 def image_arn() -> str | None:
     try:
-        return client.get_microvm_image(imageIdentifier=name)["imageArn"]
+        return client.get_microvm_image(imageIdentifier=expected_arn)["imageArn"]
     except ClientError as e:
         if e.response["Error"]["Code"] == "ResourceNotFoundException":
             return None

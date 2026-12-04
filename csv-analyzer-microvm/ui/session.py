@@ -19,7 +19,7 @@ class MicrovmSession:
     def __init__(self):
         outputs = get_tofu_outputs()
         self.client = boto3.client("lambda-microvms", region_name=outputs["region"])
-        self.image_name = outputs["image_name"]
+        self.image_arn = outputs["image_arn"]
         self.execution_role_arn = outputs["execution_role_arn"]
         self.log_group = outputs["log_group"]
         self.microvm_id: str | None = None
@@ -28,7 +28,7 @@ class MicrovmSession:
         self._token_at = 0.0
 
     def start(self) -> None:
-        image = self.client.get_microvm_image(imageIdentifier=self.image_name)
+        image = self.client.get_microvm_image(imageIdentifier=self.image_arn)
         response = self.client.run_microvm(
             imageIdentifier=image["imageArn"],
             imageVersion=image["latestActiveImageVersion"],

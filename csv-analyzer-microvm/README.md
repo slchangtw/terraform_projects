@@ -38,6 +38,29 @@ uv run --group ui python ui/gradio_app.py
 
 Local credentials need `lambda:RunMicrovm`, `lambda:CreateMicrovmAuthToken`, `lambda:TerminateMicrovm`, `lambda:GetMicrovmImage`, and `iam:PassRole` on the execution role.
 
+## Verify the app with the sample data
+
+`sample/expenses.csv` (2,000 rows, columns `date`, `purpose`, `amount`, dates in 2025) can be used to check the deployment end to end.
+
+1. Start the UI and upload `sample/expenses.csv`.
+2. The status line should show `Loaded 2,000 rows x 3 columns` with a MicroVM ID.
+3. Ask questions whose answers you can check with pandas, for example:
+   - What is the total amount per purpose?
+   - Which purpose has the highest total amount?
+   - What is the average monthly spending?
+4. Expand the **Step** blocks in each answer to see the pandas code and its output.
+5. Compare with the expected numbers:
+
+```bash
+uv run --with pandas python -c "
+import pandas as pd
+df = pd.read_csv('sample/expenses.csv')
+print(df.groupby('purpose')['amount'].sum().sort_values(ascending=False))
+"
+```
+
+The top three purposes should be `Travel` (45162.06), `Education` (24520.09) and `Utilities` (20559.66).
+
 ## Remove the infrastructure
 
 ```bash
