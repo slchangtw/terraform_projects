@@ -13,11 +13,6 @@ Gradio UI --HTTPS + auth token--> MicroVM (FastAPI: /upload, /chat) --> Bedrock 
 - The image is managed by `scripts/manage_image.py` (called from a `terraform_data` resource) because `aws_lambdamicrovms_image` has no `hooks` or memory arguments yet.
 - MicroVM sessions are started and terminated by the UI. Idle policy: suspend after 10 min idle, terminate after 30 min suspended, 8 h max.
 
-## Limits
-
-- CSV: `.csv`, 50 MB, 5,000,000 rows, 500 columns
-- Question: 2,000 characters, 6 tool calls per turn, code run timeout 20 s
-
 ## Prerequisites
 
 - OpenTofu >= 1.10, `uv`, AWS credentials with permissions for Lambda MicroVMs, IAM, S3, CloudWatch Logs, Bedrock
