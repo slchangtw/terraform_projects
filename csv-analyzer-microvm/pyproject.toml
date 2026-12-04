@@ -1,0 +1,15 @@
+[project]
+name = "csv-analyzer-microvm"
+version = "0.1.0"
+description = "Chat with a CSV using Amazon Nova Pro inside an isolated AWS Lambda MicroVM."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.43.0",
+    "requests>=2.32.0",
+]
+
+[dependency-groups]
+ui = [
+    "gradio>=6.0.0",
+]

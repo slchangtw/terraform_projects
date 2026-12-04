@@ -1,4 +1,4 @@
-g Local .terraform directories
+# Local .terraform directories
 **/.terraform/*
 
 # State files
@@ -12,3 +12,6 @@ g Local .terraform directories
 __pycache__/
 .venv/
 .gradio/
+
+# macOS
+.DS_Store
